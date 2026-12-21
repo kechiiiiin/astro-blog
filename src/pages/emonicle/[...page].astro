@@ -16,7 +16,7 @@ export async function getStaticPaths({ paginate }) {
 const { page } = Astro.props;
 ---
 
-<BaseLayout title="Emonicle Posts">
+<BaseLayout title="Emonicle Posts" noindex>
   <h1 class="page-title">Emonicle</h1>
   <p class="page-lead">emonicleはemotionとchronicleを合わせた造語です<br>そのときに感じた、ありのままの感情を書き留める場所です</p>
   <section class="row-list">

@@ -41,7 +41,8 @@ export default defineConfig({
         LinkPreview: false
       }
     }),
-    sitemap(),
+    // emonicle は noindex なのでサイトマップにも載せない
+    sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/emonicle') }),
     mdx()
   ],
   markdown: {

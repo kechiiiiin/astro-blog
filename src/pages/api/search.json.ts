@@ -1,10 +1,10 @@
-import { fetchAllBlogs, fetchAllDiaries, fetchAllEmonicles } from '../../lib/content';
+import { fetchAllBlogs, fetchAllDiaries } from '../../lib/content';
 
 export async function GET() {
   const blogPosts = await fetchAllBlogs();
   const diaryPosts = await fetchAllDiaries();
-  const emoniclePosts = await fetchAllEmonicles();
 
+  // emonicle は意図してサイト内検索に含めない（一覧と RSS からだけ読む場所）
   const searchData = await Promise.all([
     // Blog posts
     ...blogPosts.map(async (post) => {
@@ -57,34 +57,6 @@ export async function GET() {
         date: post.data.date,
       };
     }),
-
-    // Emonicle posts
-    ...emoniclePosts.map(async (post) => {
-      if (post.data.draft) {
-        return null;
-      }
-
-      let cleanContent = post.body;
-      if (post.source === 'microcms') {
-        cleanContent = post.body.replace(/<[^>]*>/g, ' ');
-      } else {
-        cleanContent = post.body.replace(/!\[.*?\]\(.*?\)/g, '')
-          .replace(/<img[^>]*>/g, '')
-          .replace(/<(video|audio)[^>]*>.*?<\/(video|audio)>/gs, '')
-          .replace(/\.(png|jpg|jpeg|gif|webp|svg|avif|mp4|webm|mp3|wav|ogg)/gi, '');
-      }
-
-      return {
-        title: post.data.title,
-        description: post.data.description,
-        tags: [],
-        slug: post.slug,
-        content: cleanContent,
-        collection: 'emonicle',
-        id: post.data.id,
-        date: post.data.date,
-      };
-    })
   ]);
 
   // filter out null values

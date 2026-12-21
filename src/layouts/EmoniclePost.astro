@@ -20,7 +20,7 @@ const { title, date, image } = post.data
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
-<BaseLayout title={title} description={post.data.description} image={image} ogType="article" noindex={preview}>
+<BaseLayout title={title} description={post.data.description} image={image} ogType="article" noindex>
   <article>
     {preview && (
       <div class="preview-note">
